@@ -20,7 +20,7 @@ class MinecraftStatus(commands.Cog):
     @app_commands.command(name="status", description="Показывает детальный статус игрового сервера Minecraft")
     async def server_status(self, interaction: discord.Interaction):
         # 🔔 ВАЖНО: Замените на IP вашего сервера
-        SERVER_ADDRESS = "play.tidalmc.net"
+        SERVER_ADDRESS = "play.mintmc.net"
 
         await interaction.response.defer()
 
@@ -119,7 +119,7 @@ class MinecraftStatus(commands.Cog):
             from datetime import datetime
             current_time = datetime.now().strftime("%d.%m.%Y %H:%M UTC")
             embed.set_footer(
-                text=f"Tidal • all rights reserved © 2026 • {current_time}",
+                text=f"Mint • all rights reserved © 2026 • {current_time}",
                 icon_url=self.bot.user.display_avatar.url
             )
 

@@ -246,7 +246,7 @@ class Tickets(commands.Cog):
         self.bot.add_view(TicketControlView())
         print("Модуль тикетов успешно запущен!")
 
-    @app_commands.command(name="setup_tickets", description="Отправить меню тикетов (Только для Администрации)")
+    @app_commands.command(name="setup_tickets", description="Установить меню тикетов (Adm only)")
     @app_commands.checks.has_any_role(ROLE_ADMIN)
     @app_commands.guild_only()
     async def setup_tickets(self, interaction: discord.Interaction):
@@ -278,14 +278,14 @@ class Tickets(commands.Cog):
             color=discord.Color.from_rgb(100, 210, 210)
         )
         embed.set_footer(
-            text=f"Tidal • all rights reserved © 2026",
+            text=f"Mint • all rights reserved © 2026",
             icon_url=self.bot.user.display_avatar.url
         )
 
         await target_channel.send(embed=embed, view=TicketStartView())
         await interaction.response.send_message("Стартовое сообщение отправлено!", ephemeral=True)
 
-    @app_commands.command(name="ticket_add", description="Добавить игрока в тикет (Только для Администрации)")
+    @app_commands.command(name="ticket_add", description="Добавить игрока в тикет (Adm only)")
     @app_commands.describe(member="Игрок, которого нужно добавить")
     @app_commands.checks.has_any_role(ROLE_ADMIN)
     @app_commands.guild_only()

@@ -73,7 +73,7 @@ class VerificationCog(commands.Cog):
     # Слэш-команда доступна только на сервере и только для Администраторов
     @app_commands.guild_only()
     @app_commands.default_permissions(administrator=True)
-    @app_commands.command(name="setup_start_verifier", description="Установить кнопку верификации в текущий канал")
+    @app_commands.command(name="setup_start_verifier", description="Установить кнопку верификации (Adm only)")
     async def slash_setup_verification(self, interaction: discord.Interaction):
         view = VerificationLayoutView()
 

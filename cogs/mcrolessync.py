@@ -132,7 +132,7 @@ class MCRolesSync(commands.Cog):
     # СЛЭШ-КОМАНДА ДЛЯ СМЕНЫ НИКА ЧЕРЕЗ ТЕХ.ПОДДЕРЖКУ
     # ==========================================
     @app_commands.command(name="changenick",
-                          description="Переносит проходку вайтлиста и донат-роли на новый ник игрока")
+                          description="Переносит проходку вайтлиста и привязанные роли на новый ник игрока")
     @app_commands.checks.has_permissions(manage_nicknames=True)
     @app_commands.guild_only()
     async def change_nick_command(self, interaction: discord.Interaction, member: discord.Member, new_nickname: str):

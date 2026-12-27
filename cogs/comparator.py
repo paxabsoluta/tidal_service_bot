@@ -21,7 +21,7 @@ class WhitelistConfirmView(discord.ui.View):
             return False
         return True
 
-    @discord.ui.button(label="Удалить «мусор»", style=discord.ButtonStyle.danger, emoji="🗑️")
+    @discord.ui.button(label="Удалить мусор", style=discord.ButtonStyle.danger, emoji="🗑️")
     async def remove_all(self, interaction: discord.Interaction, button: discord.ui.Button):
         button.disabled = True
         await interaction.response.edit_message(view=self)
@@ -32,7 +32,7 @@ class WhitelistConfirmView(discord.ui.View):
 
         await interaction.followup.send(f"✅ Успешно удалено игроков: **{len(self.players_to_remove)}**.")
 
-    @discord.ui.button(label="Добавить «потеряшек»", style=discord.ButtonStyle.success, emoji="➕")
+    @discord.ui.button(label="Добавить потеряшек", style=discord.ButtonStyle.success, emoji="➕")
     async def add_all(self, interaction: discord.Interaction, button: discord.ui.Button):
         button.disabled = True
         await interaction.response.edit_message(view=self)
@@ -153,9 +153,9 @@ class Comparator(commands.Cog):
         # Отключаем кнопки через явную проверку их текста, чтобы PyCharm не ругался
         for child in view.children:
             if isinstance(child, discord.ui.Button):
-                if child.label == "Удалить «мусор»" and not suspicious_to_remove:
+                if child.label == "Удалить мусор" and not suspicious_to_remove:
                     child.disabled = True
-                elif child.label == "Добавить «потеряшек»" and not suspicious_to_add:
+                elif child.label == "Добавить потеряшек" and not suspicious_to_add:
                     child.disabled = True
 
         await interaction.followup.send(full_report, view=view)

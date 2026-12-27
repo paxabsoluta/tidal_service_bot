@@ -98,7 +98,7 @@ class RefusalReasonModal(discord.ui.Modal, title="Причина отклоне�
                 color=discord.Color.from_rgb(47, 49, 54)
             )
             soft_deny_embed.set_footer(
-                text=f"Tidal • All rights reserved © 2026",
+                text=f"Mint • All rights reserved © 2026",
                 icon_url=interaction.client.user.display_avatar.url
             )
             await self.applicant.send(embed=soft_deny_embed)
@@ -242,7 +242,7 @@ class ModeratorActionView(discord.ui.View):
                 color=discord.Color.from_rgb(47, 49, 54)
             )
             accept_embed.set_footer(
-                text=f"Tidal • All rights reserved © 2026",
+                text=f"Mint • All rights reserved © 2026",
                 icon_url=interaction.client.user.display_avatar.url
             )
             await member.send(embed=accept_embed)
@@ -426,7 +426,7 @@ class ApplicationsCog(commands.Cog):
         print("Ког заявок успешно загружен, все кнопки зарегистрированы!")
 
     # Теперь это красивая слэш-команда /setup_apps
-    @app_commands.command(name="setup_apps", description="Создать стартовое сообщение с кнопкой подачи заявки")
+    @app_commands.command(name="setup_apps", description="Установить меню подачи заявки (Adm only)")
     @app_commands.checks.has_permissions(administrator=True)
     @app_commands.guild_only()
     async def setup_apps(self, interaction: discord.Interaction):
@@ -441,7 +441,7 @@ class ApplicationsCog(commands.Cog):
             color=discord.Color.from_rgb(100, 210, 210)
         )
         embed.set_footer(
-            text="Tidal • all rights reserved © 2026",
+            text="Mint • all rights reserved © 2026",
             icon_url=self.bot.user.display_avatar.url
         )
         await channel.send(embed=embed, view=StartButtonView())
